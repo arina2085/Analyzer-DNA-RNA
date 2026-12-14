@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.TextFlow?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.analizator.controller.AboutController"
+            styleClass="app-bg, green-page">
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox spacing="20" styleClass="main-content">
+
+                <VBox spacing="7" styleClass="header">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Button text="← Назад в настройки"
+                                onAction="#onBackClick"
+                                styleClass="secondary-button"/>
+                        <Label text="BIO LAB  /  НАСТРОЙКИ  /  О ПРОГРАММЕ"
+                               styleClass="crumb"/>
+                    </HBox>
+
+                    <Label text="О программе" styleClass="title"/>
+                    <Label text="Сведения о приложении, его возможностях, алгоритмах и горячих клавишах"
+                           styleClass="subtitle"/>
+                </VBox>
+
+                <VBox spacing="16" styleClass="card">
+                    <HBox spacing="18" alignment="CENTER_LEFT">
+                        <VBox alignment="CENTER" styleClass="logo-badge">
+                            <Label text="🧬" style="-fx-font-size: 34px;"/>
+                        </VBox>
+                        <VBox spacing="6">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="DNA / RNA Sequence Analyzer" styleClass="title"/>
+                                <Label text="v1.0.0" styleClass="version-badge"/>
+                            </HBox>
+                            <Label text="Лаборатория анализа нуклеотидных последовательностей"
+                                   styleClass="subtitle"/>
+                            <TextFlow fx:id="logoRibbon"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label wrapText="true" styleClass="about-text"
+                           text="DNA / RNA Sequence Analyzer — настольное приложение для анализа биологических последовательностей ДНК и РНК. Программа проверяет корректность цепочки, рассчитывает нуклеотидный состав и процент GC, строит комплементарную цепь, выполняет транскрипцию ДНК → РНК, переводит кодоны в аминокислоты, сравнивает последовательности и ведёт историю исследований."/>
+
+                    <HBox spacing="10">
+                        <Button text="🧬  Новый анализ"
+                                onAction="#onOpenAnalizatorClick"
+                                styleClass="primary-button"
+                                prefWidth="170"/>
+                        <Button text="Скопировать сведения"
+                                onAction="#onCopyInfoClick"
+                                styleClass="secondary-button"
+                                prefWidth="185"/>
+                    </HBox>
+
+                    <Label fx:id="statusLabel"
+                           text="BIO LAB • Sequence Studio • 2026"
+                           styleClass="status"/>
+                </VBox>
+
+                <VBox spacing="12" styleClass="card">
+                    <Label text="АЛГОРИТМЫ" styleClass="section-title"/>
+                    <HBox spacing="14" alignment="CENTER_LEFT">
+                        <Label text="Комплементарность ДНК" styleClass="algo-key"/>
+                        <Label text="A ↔ T,  G ↔ C" styleClass="algo-value"/>
+                    </HBox>
+                    <HBox spacing="14" alignment="CENTER_LEFT">
+                        <Label text="Комплементарность РНК" styleClass="algo-key"/>
+                        <Label text="A ↔ U,  G ↔ C" styleClass="algo-value"/>
+                    </HBox>
+                    <HBox spacing="14" alignment="CENTER_LEFT">
+                        <Label text="Транскрипция" styleClass="algo-key"/>
+                        <Label text="T → U" styleClass="algo-value"/>
+                    </HBox>
+                    <HBox spacing="14" alignment="CENTER_LEFT">
+                        <Label text="GC-содержание" styleClass="algo-key"/>
+                        <Label text="GC% = (G + C) / L × 100, где L — длина цепи" styleClass="algo-value"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12" styleClass="card">
+                    <Label text="УПРАВЛЕНИЕ И ТЕХНОЛОГИИ" styleClass="section-title"/>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="F11" styleClass="key-badge"/>
+                        <Label text="Полноэкранный режим" styleClass="about-text"/>
+                    </HBox>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Esc" styleClass="key-badge"/>
+                        <Label text="Выход из полноэкранного режима" styleClass="about-text"/>
+                    </HBox>
+                    <Label text="Java 17+, JavaFX, FXML + CSS, SQLite" styleClass="about-text"/>
+                </VBox>
+
+                <Label text="BIO LAB • DNA / RNA ANALYZER • 2026"
+                       style="-fx-text-fill: #4e7a67; -fx-font-size: 10px;"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

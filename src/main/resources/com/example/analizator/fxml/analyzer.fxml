@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.TextFlow?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.analizator.controller.AnalyzerController"
+            styleClass="app-bg, green-page">
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox spacing="20" styleClass="main-content">
+
+                <VBox spacing="7" styleClass="header">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Button text="← Вернуться в меню"
+                                onAction="#onBackClick"
+                                styleClass="secondary-button"/>
+                        <Label text="BIO LAB  /  НОВЫЙ АНАЛИЗ" styleClass="crumb"/>
+                    </HBox>
+                    <Label text="Новый анализ" styleClass="title"/>
+                    <Label text="Ввод, валидация, нуклеотидный состав, комплементарность, транскрипция и трансляция"
+                           styleClass="subtitle"/>
+                </VBox>
+
+                <HBox spacing="18" alignment="TOP_LEFT">
+
+                    <VBox spacing="18" prefWidth="340" minWidth="310">
+
+                        <VBox spacing="12" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="🧬" styleClass="card-icon"/>
+                                <Label text="ПАРАМЕТРЫ И ВВОД" styleClass="section-title"/>
+                            </HBox>
+
+                            <Label text="Название и тип последовательности" styleClass="subtitle"/>
+
+                            <HBox spacing="8">
+                                <TextField fx:id="sequenceNameField"
+                                           promptText="Например: DNA_03"
+                                           HBox.hgrow="ALWAYS"/>
+                                <ComboBox fx:id="sequenceTypeCombo" prefWidth="105"/>
+                            </HBox>
+
+                            <Label text="Введите последовательность (A, T, G, C или U)" styleClass="subtitle"/>
+
+                            <TextArea fx:id="sequenceInput"
+                                      promptText="Например: ATGCGTACGTAGCTAGCTAG"
+                                      prefRowCount="5"
+                                      wrapText="true"
+                                      styleClass="mono"/>
+
+                            <Label fx:id="validationLabel"
+                                   text="Длина: 0 • Ожидание ввода"
+                                   styleClass="status"/>
+
+                            <HBox spacing="10">
+                                <Button text="Анализировать"
+                                        onAction="#onAnalyzeClick"
+                                        styleClass="primary-button"
+                                        maxWidth="Infinity"
+                                        HBox.hgrow="ALWAYS"/>
+                                <Button text="Очистить"
+                                        onAction="#onClearClick"
+                                        styleClass="secondary-button"/>
+                            </HBox>
+
+                            <Label fx:id="statusLabel"
+                                   text="Готово к анализу"
+                                   styleClass="status"/>
+                        </VBox>
+
+                        <VBox spacing="10" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="⚡" styleClass="card-icon"/>
+                                <Label text="ПРИМЕРЫ ПОСЛЕДОВАТЕЛЬНОСТЕЙ" styleClass="section-title"/>
+                            </HBox>
+
+                            <Button text="β-глобин человека"
+                                    onAction="#onSampleGlobinClick"
+                                    styleClass="sample-button"
+                                    maxWidth="Infinity"/>
+                            <Button text="lac-оперон E. coli"
+                                    onAction="#onSampleLacClick"
+                                    styleClass="sample-button"
+                                    maxWidth="Infinity"/>
+                            <Button text="TATA-бокс"
+                                    onAction="#onSampleTataClick"
+                                    styleClass="sample-button"
+                                    maxWidth="Infinity"/>
+                        </VBox>
+
+                    </VBox>
+
+                    <VBox spacing="18" HBox.hgrow="ALWAYS">
+
+                        <VBox spacing="16" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="📊" styleClass="card-icon"/>
+                                <Label text="НУКЛЕОТИДНЫЙ СОСТАВ" styleClass="section-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="seqTitleBadge" text="Без названия" styleClass="status"/>
+                                <Label fx:id="typeLabel" text="ДНК" styleClass="type-badge"/>
+                            </HBox>
+
+                            <HBox spacing="26" alignment="CENTER">
+                                <VBox alignment="CENTER" spacing="6">
+                                    <StackPane styleClass="base-circle, base-a">
+                                        <Label text="A" styleClass="base-letter"/>
+                                    </StackPane>
+                                    <Label fx:id="aCountLabel" text="0" styleClass="base-count"/>
+                                    <Label fx:id="aPercentLabel" text="0.0%" styleClass="base-percent"/>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="6">
+                                    <StackPane styleClass="base-circle, base-t">
+                                        <Label text="T" styleClass="base-letter"/>
+                                    </StackPane>
+                                    <Label fx:id="tCountLabel" text="0" styleClass="base-count"/>
+                                    <Label fx:id="tPercentLabel" text="0.0%" styleClass="base-percent"/>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="6">
+                                    <StackPane styleClass="base-circle, base-g">
+                                        <Label text="G" styleClass="base-letter"/>
+                                    </StackPane>
+                                    <Label fx:id="gCountLabel" text="0" styleClass="base-count"/>
+                                    <Label fx:id="gPercentLabel" text="0.0%" styleClass="base-percent"/>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="6">
+                                    <StackPane styleClass="base-circle, base-c">
+                                        <Label text="C" styleClass="base-letter"/>
+                                    </StackPane>
+                                    <Label fx:id="cCountLabel" text="0" styleClass="base-count"/>
+                                    <Label fx:id="cPercentLabel" text="0.0%" styleClass="base-percent"/>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="6">
+                                    <StackPane styleClass="base-circle, base-u">
+                                        <Label text="U" styleClass="base-letter"/>
+                                    </StackPane>
+                                    <Label fx:id="uCountLabel" text="0" styleClass="base-count"/>
+                                    <Label fx:id="uPercentLabel" text="0.0%" styleClass="base-percent"/>
+                                </VBox>
+                            </HBox>
+
+                            <VBox spacing="8">
+                                <HBox styleClass="row-line" alignment="CENTER_LEFT">
+                                    <Label text="GC-состав" styleClass="row-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="gcRowLabel" text="—" styleClass="row-value-gc"/>
+                                </HBox>
+                                <HBox styleClass="row-line" alignment="CENTER_LEFT">
+                                    <Label text="AT-состав" styleClass="row-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="atRowLabel" text="—" styleClass="row-value-at"/>
+                                </HBox>
+                                <HBox styleClass="row-line" alignment="CENTER_LEFT">
+                                    <Label text="Длина цепи" styleClass="row-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="lengthLabel" text="—" styleClass="row-value-len"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <VBox spacing="10" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="🔗" styleClass="card-icon"/>
+                                <Label text="КОМПЛЕМЕНТАРНАЯ ЦЕПЬ" styleClass="section-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="⧉ Копировать"
+                                        onAction="#onCopyComplementClick"
+                                        styleClass="copy-button"/>
+                            </HBox>
+
+                            <Label text="Исходная (5' → 3')" styleClass="subtitle"/>
+                            <VBox styleClass="code-block">
+                                <TextFlow fx:id="sequencePreviewFlow" lineSpacing="4"/>
+                            </VBox>
+
+                            <Label text="Комплементарная (3' → 5')" styleClass="subtitle"/>
+                            <TextArea fx:id="complementField"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefRowCount="2"
+                                      styleClass="mono"/>
+                        </VBox>
+
+                        <VBox spacing="10" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="🧫" styleClass="card-icon"/>
+                                <Label text="ТРАНСЛЯЦИЯ КОДОНОВ (5' → 3')" styleClass="section-title"/>
+                            </HBox>
+
+                            <FlowPane fx:id="codonFlow" hgap="8" vgap="8"/>
+                            <Label fx:id="proteinLabel" text="Белок: —" styleClass="subtitle"/>
+                        </VBox>
+
+                        <VBox spacing="10" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="📝" styleClass="card-icon"/>
+                                <Label text="ТРАНСКРИПЦИЯ (ДНК → РНК)" styleClass="section-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="⧉ Копировать"
+                                        onAction="#onCopyTranscriptClick"
+                                        styleClass="copy-button"/>
+                            </HBox>
+
+                            <TextArea fx:id="transcriptionField"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefRowCount="2"
+                                      styleClass="mono"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <Label text="BIO LAB • DNA / RNA ANALYZER"
+                       style="-fx-text-fill: #4e7a67; -fx-font-size: 10px;"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

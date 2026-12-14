@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.TextFlow?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.analizator.controller.CompareController"
+            styleClass="app-bg, green-page">
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox spacing="20" styleClass="main-content">
+
+                <VBox spacing="7" styleClass="header">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Button text="← Вернуться в меню"
+                                onAction="#onBackClick"
+                                styleClass="secondary-button"/>
+                        <Label text="BIO LAB  /  СРАВНЕНИЕ ПОСЛЕДОВАТЕЛЬНОСТЕЙ" styleClass="crumb"/>
+                    </HBox>
+                    <Label text="Сравнение последовательностей" styleClass="title"/>
+                    <Label text="Попозиционное сравнение двух цепей, поиск отличий и расчёт процента совпадения"
+                           styleClass="subtitle"/>
+                </VBox>
+
+                <HBox spacing="18" alignment="TOP_LEFT">
+
+                    <VBox spacing="18" prefWidth="350" minWidth="310">
+
+                        <VBox spacing="12" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="⚖️" styleClass="card-icon"/>
+                                <Label text="ЦЕПИ ДЛЯ СРАВНЕНИЯ" styleClass="section-title"/>
+                            </HBox>
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Тип последовательности:" styleClass="subtitle"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <ComboBox fx:id="sequenceTypeCombo" prefWidth="110"/>
+                            </HBox>
+
+                            <Label text="Последовательность №1" styleClass="subtitle"/>
+                            <TextArea fx:id="seq1Input"
+                                      promptText="Например: ATGCGTACGTAGCTAG"
+                                      prefRowCount="3"
+                                      wrapText="true"
+                                      styleClass="mono"/>
+
+                            <Label text="Последовательность №2" styleClass="subtitle"/>
+                            <TextArea fx:id="seq2Input"
+                                      promptText="Например: ATGCGTACCTAGCTAG"
+                                      prefRowCount="3"
+                                      wrapText="true"
+                                      styleClass="mono"/>
+
+                            <Label fx:id="inputInfoLabel"
+                                   text="Цепь 1: 0 • Цепь 2: 0"
+                                   styleClass="status"/>
+
+                            <HBox spacing="10">
+                                <Button text="Сравнить"
+                                        onAction="#onCompareClick"
+                                        styleClass="primary-button"
+                                        maxWidth="Infinity"
+                                        HBox.hgrow="ALWAYS"/>
+                                <Button text="Очистить"
+                                        onAction="#onClearClick"
+                                        styleClass="secondary-button"/>
+                            </HBox>
+
+                            <Label fx:id="statusLabel"
+                                   text="Введите две последовательности и нажмите «Сравнить»"
+                                   styleClass="status"/>
+                        </VBox>
+
+                        <VBox spacing="10" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="⚡" styleClass="card-icon"/>
+                                <Label text="ПРИМЕРЫ СРАВНЕНИЯ" styleClass="section-title"/>
+                            </HBox>
+
+                            <Button text="Точечная замена (16 п.н.)"
+                                    onAction="#onSamplePointMutationClick"
+                                    styleClass="sample-button"
+                                    maxWidth="Infinity"/>
+                            <Button text="Идентичные цепи (20 п.н.)"
+                                    onAction="#onSampleIdenticalClick"
+                                    styleClass="sample-button"
+                                    maxWidth="Infinity"/>
+                            <Button text="Разная длина цепей"
+                                    onAction="#onSampleDifferentLengthClick"
+                                    styleClass="sample-button"
+                                    maxWidth="Infinity"/>
+                        </VBox>
+                    </VBox>
+
+                    <VBox spacing="18" HBox.hgrow="ALWAYS">
+
+                        <VBox spacing="16" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="📊" styleClass="card-icon"/>
+                                <Label text="РЕЗУЛЬТАТЫ СРАВНЕНИЯ" styleClass="section-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="typeBadge" text="ДНК" styleClass="type-badge"/>
+                            </HBox>
+
+                            <HBox spacing="14">
+                                <VBox styleClass="row-line" spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Совпадений" styleClass="card-title"/>
+                                    <Label fx:id="matchesLabel" text="—" styleClass="row-value-gc"/>
+                                </VBox>
+                                <VBox styleClass="row-line" spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Различий" styleClass="card-title"/>
+                                    <Label fx:id="differencesLabel" text="—" styleClass="row-value-len"/>
+                                </VBox>
+                                <VBox styleClass="row-line" spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Процент совпадения" styleClass="card-title"/>
+                                    <Label fx:id="similarityLabel" text="—" styleClass="row-value-at"/>
+                                </VBox>
+                            </HBox>
+
+                            <Label fx:id="lengthSummaryLabel"
+                                   text="Длина цепей: —"
+                                   styleClass="subtitle"/>
+                        </VBox>
+
+                        <VBox spacing="12" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="🔬" styleClass="card-icon"/>
+                                <Label text="ПОЗИЦИОННАЯ КАРТА ОТЛИЧИЙ" styleClass="section-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="Зелёный = совпадение • Красный = отличие" styleClass="status"/>
+                            </HBox>
+
+                            <Label text="Последовательность №1" styleClass="subtitle"/>
+                            <VBox styleClass="code-block">
+                                <TextFlow fx:id="seq1DiffFlow" lineSpacing="4"/>
+                            </VBox>
+
+                            <Label text="Последовательность №2" styleClass="subtitle"/>
+                            <VBox styleClass="code-block">
+                                <TextFlow fx:id="seq2DiffFlow" lineSpacing="4"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <Label text="BIO LAB • DNA / RNA ANALYZER"
+                       style="-fx-text-fill: #4e7a67; -fx-font-size: 10px;"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

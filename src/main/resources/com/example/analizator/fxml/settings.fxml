@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.analizator.controller.SettingsController"
+            styleClass="app-bg, settings-page">
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="transparent-scroll">
+            <StackPane alignment="TOP_CENTER" styleClass="settings-center-wrap">
+                <VBox spacing="18" styleClass="main-content, settings-container" maxWidth="920">
+                    <HBox alignment="CENTER_LEFT" spacing="14">
+
+                        <Button text="← В главное меню"
+                                onAction="#onBackClick"
+                                styleClass="secondary-button"/>
+                        <VBox spacing="2">
+                            <Label text="НАСТРОЙКИ" styleClass="crumb"/>
+                            <Label text="Параметры анализа и профиль" styleClass="title"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="12" styleClass="card, settings-card">
+                        <Label text="ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ" styleClass="section-title"/>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Текущий профиль:" styleClass="about-text"/>
+                            <ComboBox fx:id="userProfileCombo" prefWidth="260" styleClass="dark-combo"/>
+                        </HBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="newUserNameField"
+                                       promptText="Имя нового профиля"
+                                       prefWidth="200"
+                                       styleClass="dark-input"/>
+                            <TextField fx:id="newUserRoleField"
+                                       promptText="Роль (необязательно)"
+                                       prefWidth="180"
+                                       styleClass="dark-input"/>
+                            <Button text="Создать и войти"
+                                    onAction="#onCreateUserClick"
+                                    styleClass="secondary-button"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="14" styleClass="card, settings-card">
+                        <Label text="ПАРАМЕТРЫ АНАЛИЗА" styleClass="section-title"/>
+
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                <Label text="Тип последовательности по умолчанию" styleClass="about-text"/>
+                                <Label text="Выбирается автоматически при открытии нового анализа"
+                                       styleClass="muted-text"/>
+                            </VBox>
+                            <ComboBox fx:id="defaultTypeCombo" prefWidth="190" styleClass="dark-combo"/>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                <Label text="Точность расчёта GC% и состава" styleClass="about-text"/>
+                                <Label text="Количество знаков после запятой в результатах"
+                                       styleClass="muted-text"/>
+                            </VBox>
+                            <ComboBox fx:id="precisionCombo" prefWidth="190" styleClass="dark-combo"/>
+                        </HBox>
+
+                        <CheckBox fx:id="autoNormalizeCheck"
+                                  text="Автоматически очищать пробелы и приводить к верхнему регистру"
+                                  styleClass="settings-check"/>
+
+                        <CheckBox fx:id="autoSaveHistoryCheck"
+                                  text="Автоматически сохранять каждый выполненный анализ в историю"
+                                  styleClass="settings-check"/>
+
+                        <CheckBox fx:id="stopAtStopCodonCheck"
+                                  text="Останавливать трансляцию белка на первом стоп-кодоне (UAA, UAG, UGA)"
+                                  styleClass="settings-check"/>
+                    </VBox>
+
+                    <VBox spacing="14" styleClass="card, settings-card">
+                        <Label text="ИНТЕРФЕЙС И ОКНО" styleClass="section-title"/>
+
+                        <CheckBox fx:id="colorNucleotidesCheck"
+                                  text="Цветовая подсветка нуклеотидов (A, T, G, C, U) на карте цепи"
+                                  styleClass="settings-check"/>
+
+                        <CheckBox fx:id="fullscreenCheck"
+                                  text="Полноэкранный режим окна (также переключается клавишей F11)"
+                                  styleClass="settings-check"/>
+                    </VBox>
+
+                    <VBox spacing="10" styleClass="card, settings-card">
+                        <Label text="БАЗА ДАННЫХ" styleClass="section-title"/>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Файл базы данных:" styleClass="about-text"/>
+                            <TextField fx:id="dbPathField"
+                                       editable="false"
+                                       HBox.hgrow="ALWAYS"
+                                       styleClass="dark-input"/>
+                        </HBox>
+                    </VBox>
+
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="О программе"
+                                onAction="#onOpenAboutClick"
+                                styleClass="secondary-button"/>
+                        <Button text="Сбросить"
+                                onAction="#onResetClick"
+                                styleClass="secondary-button"/>
+                        <Button text="Сохранить"
+                                onAction="#onSaveClick"
+                                styleClass="primary-button"/>
+                    </HBox>
+
+                    <Label fx:id="statusLabel" text="Готово" styleClass="status"/>
+
+                </VBox>
+            </StackPane>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.analizator.controller.MainController"
+            styleClass="app-bg, green-page">
+
+    <center>
+        <VBox alignment="CENTER" spacing="26" styleClass="main-content" maxWidth="860">
+
+            <VBox alignment="CENTER" spacing="6">
+                <Label text="DNA / RNA SEQUENCE ANALYZER" styleClass="crumb"/>
+                <Label text="Анализатор последовательностей" styleClass="title"/>
+                <Label text="Выберите действие или откройте недавний анализ" styleClass="subtitle"/>
+            </VBox>
+
+            <HBox spacing="20" alignment="TOP_CENTER" maxWidth="820">
+
+                <VBox spacing="10" styleClass="card" prefWidth="360">
+                    <Label text="ГЛАВНОЕ МЕНЮ" styleClass="section-title"/>
+
+                    <Button text="🧬  Новый анализ"
+                            onAction="#onAnalyzeClick"
+                            styleClass="menu-button"
+                            maxWidth="Infinity"/>
+
+                    <Button text="⚖️  Сравнение последовательностей"
+                            onAction="#onCompareClick"
+                            styleClass="menu-button"
+                            maxWidth="Infinity"/>
+
+                    <Button text="Конструктор цепи"
+                            onAction="#onOpenBuilderClick"
+                            styleClass="secondary-button"
+                            maxWidth="Infinity"/>
+
+                    <Button text="📜  История анализов"
+                            onAction="#onHistoryClick"
+                            styleClass="menu-button"
+                            maxWidth="Infinity"/>
+
+                    <Button text="📊  Статистика"
+                            onAction="#onStatsClick"
+                            styleClass="menu-button"
+                            maxWidth="Infinity"/>
+
+                    <Button text="⚙️  Настройки"
+                            onAction="#onSettingsClick"
+                            styleClass="menu-button"
+                            maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="12" styleClass="card" prefWidth="340">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="ПОСЛЕДНИЕ АНАЛИЗЫ" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="5' → 3'" styleClass="type-badge"/>
+                    </HBox>
+
+                    <VBox fx:id="recentAnalysesBox" spacing="10"/>
+                </VBox>
+
+            </HBox>
+
+            <Label fx:id="statusLabel" text="Готов к работе" styleClass="status"/>
+        </VBox>
+    </center>
+</BorderPane>

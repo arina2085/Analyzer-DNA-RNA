@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.analizator.controller.BuilderController"
+            styleClass="app-bg, builder-page">
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="transparent-scroll">
+            <VBox spacing="18" styleClass="main-content, builder-wide-box" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+
+                <HBox alignment="CENTER_LEFT" spacing="14">
+                    <Button text="← В главное меню"
+                            onAction="#onBackClick"
+                            styleClass="secondary-button"/>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label text="КОНСТРУКТОР И СРАВНЕНИЕ" styleClass="crumb"/>
+                        <Label text="Сборка цепи и определение по организмам" styleClass="builder-title"/>
+                    </VBox>
+                    <ComboBox fx:id="typeCombo" prefWidth="140" styleClass="dark-combo, builder-combo"/>
+                </HBox>
+
+                <VBox spacing="14" styleClass="card, builder-card" maxWidth="Infinity">
+                    <Label text="СБОРКА ЦЕПИ" styleClass="section-title"/>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="wrap-row">
+                        <Button fx:id="btnA" text="A (Аденин)" onAction="#onAppendA" styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnT" text="T (Тимин)" onAction="#onAppendT" styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnG" text="G (Гуанин)" onAction="#onAppendG" styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnC" text="C (Цитозин)" onAction="#onAppendC" styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnU" text="U (Урацил)" onAction="#onAppendU" styleClass="secondary-button, builder-btn"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="← Шаг назад" onAction="#onBackspaceClick" styleClass="secondary-button, builder-btn"/>
+                        <Button text="Очистить" onAction="#onClearClick" styleClass="secondary-button, builder-btn"/>
+                    </HBox>
+
+                    <FlowPane hgap="8" vgap="8" alignment="CENTER_LEFT" maxWidth="Infinity">
+                        <Button fx:id="btnCodonStart"
+                                text="+ AUG (Старт / Met)"
+                                onAction="#onAppendCodonStart"
+                                styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnCodonAla"
+                                text="+ GCU (Аланин / Ala)"
+                                onAction="#onAppendCodonAla"
+                                styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnCodonGly"
+                                text="+ GGU (Глицин / Gly)"
+                                onAction="#onAppendCodonGly"
+                                styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnCodonSer"
+                                text="+ UCU (Серин / Ser)"
+                                onAction="#onAppendCodonSer"
+                                styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnCodonLeu"
+                                text="+ CUU (Лейцин / Leu)"
+                                onAction="#onAppendCodonLeu"
+                                styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnCodonVal"
+                                text="+ GUU (Валин / Val)"
+                                onAction="#onAppendCodonVal"
+                                styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnCodonPro"
+                                text="+ CCU (Пролин / Pro)"
+                                onAction="#onAppendCodonPro"
+                                styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnCodonPhe"
+                                text="+ UUU (Фенилаланин / Phe)"
+                                onAction="#onAppendCodonPhe"
+                                styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnCodonStopAmber"
+                                text="+ UAG (Стоп-кодон)"
+                                onAction="#onAppendCodonStopAmber"
+                                styleClass="secondary-button, builder-btn"/>
+                        <Button fx:id="btnCodonStopOchre"
+                                text="+ UAA (Стоп-кодон)"
+                                onAction="#onAppendCodonStopOchre"
+                                styleClass="secondary-button, builder-btn"/>
+                    </FlowPane>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Button fx:id="btnTataBox"
+                                text="+ TATAAA (Промотор)"
+                                onAction="#onAppendTataBox"
+                                styleClass="secondary-button, builder-btn"/>
+                    </HBox>
+
+                    <TextArea fx:id="chainArea"
+                              prefRowCount="3"
+                              wrapText="true"
+                              maxWidth="Infinity"
+                              promptText="Собирайте цепь кнопками выше или введите последовательность вручную..."
+                              styleClass="dark-input, builder-area"/>
+
+                    <VBox spacing="6" styleClass="colored-chain-box" maxWidth="Infinity">
+                        <Label text="ЦВЕТНАЯ КАРТА ЦЕПИ" styleClass="match-meta"/>
+                        <TextFlow fx:id="coloredChainFlow" styleClass="colored-chain-flow"/>
+                    </VBox>
+
+                    <HBox spacing="18" alignment="CENTER_LEFT">
+                        <Label fx:id="chainStatsLabel"
+                               text="Длина: 0 • GC: 0.0%"
+                               styleClass="builder-stats"/>
+                        <Label fx:id="nucleotideRuleHintLabel"
+                               text="Режим ДНК: урацил (U) недоступен, используется тимин (T)"
+                               styleClass="builder-hint"
+                               HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Button text="Распознать мотивы"
+                                onAction="#onRecognizeClick"
+                                styleClass="secondary-button, builder-action-btn"/>
+                        <Button text="Сравнить с организмами"
+                                onAction="#onCompareOrganismsClick"
+                                styleClass="primary-button, builder-action-btn"/>
+                        <Button text="Сохранить в историю"
+                                onAction="#onSaveToHistoryClick"
+                                styleClass="secondary-button, builder-action-btn"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="10" styleClass="card, builder-card" maxWidth="Infinity">
+                    <Label text="РАСПОЗНАННЫЕ МОТИВЫ И ФУНКЦИИ" styleClass="section-title"/>
+                    <Label fx:id="recognitionSummaryLabel"
+                           text="Нажмите «Распознать мотивы» после сборки цепи"
+                           styleClass="builder-body"
+                           wrapText="true"/>
+                    <VBox fx:id="recognitionResultsContainer" spacing="8"/>
+                </VBox>
+
+                <VBox spacing="12" styleClass="card, builder-card" maxWidth="Infinity">
+                    <Label text="СРАВНЕНИЕ С ОРГАНИЗМАМИ" styleClass="section-title"/>
+                    <Label fx:id="comparisonSummaryLabel"
+                           text="Нажмите «Сравнить с организмами» для оценки схожести с эталонами"
+                           styleClass="builder-body"
+                           wrapText="true"/>
+                    <VBox fx:id="comparisonResultsContainer" spacing="8"/>
+
+                    <VBox spacing="8" styleClass="recognition-box" maxWidth="Infinity">
+                        <Label text="Добавить текущую цепь во временный справочник"
+                               styleClass="match-title"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="refTitleField"
+                                       promptText="Название участка"
+                                       HBox.hgrow="ALWAYS"
+                                       styleClass="dark-input, builder-input"/>
+                            <TextField fx:id="refOrganismField"
+                                       promptText="Организм (например, Мышь)"
+                                       HBox.hgrow="ALWAYS"
+                                       styleClass="dark-input, builder-input"/>
+                            <ComboBox fx:id="refGroupCombo"
+                                      prefWidth="190"
+                                      styleClass="dark-combo, builder-combo"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="refRoleField"
+                                       promptText="Что даёт / кодирует цепь"
+                                       HBox.hgrow="ALWAYS"
+                                       styleClass="dark-input, builder-input"/>
+                            <Button text="В справочник"
+                                    onAction="#onAddToCatalogClick"
+                                    styleClass="secondary-button, builder-btn"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <Label fx:id="statusLabel" text="Готово" styleClass="status"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

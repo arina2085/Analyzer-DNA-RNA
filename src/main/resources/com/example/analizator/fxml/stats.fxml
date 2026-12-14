@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.analizator.controller.StatsController"
+            styleClass="app-bg, green-page">
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox spacing="20" styleClass="main-content">
+
+                <VBox spacing="7" styleClass="header">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Button text="← Вернуться в меню"
+                                onAction="#onBackClick"
+                                styleClass="secondary-button"/>
+                        <Label text="BIO LAB  /  СТАТИСТИКА" styleClass="crumb"/>
+                    </HBox>
+                    <Label text="Статистика анализов" styleClass="title"/>
+                    <Label text="Общее число анализов, типы последовательностей, средняя длина и визуальная диаграмма"
+                           styleClass="subtitle"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="ВСЕГО АНАЛИЗОВ" styleClass="card-title"/>
+                        <Label fx:id="totalAnalysesLabel" text="0" styleClass="card-value"/>
+                        <Label text="Сохранено в истории" styleClass="status"/>
+                    </VBox>
+
+                    <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="СРЕДНЯЯ ДЛИНА" styleClass="card-title"/>
+                        <Label fx:id="avgLengthLabel" text="0 п.н." styleClass="card-value"/>
+                        <Label text="По выбранному фильтру" styleClass="status"/>
+                    </VBox>
+
+                    <VBox styleClass="card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="СРЕДНИЙ GC%" styleClass="card-title"/>
+                        <Label fx:id="avgGcLabel" text="0.0%" styleClass="card-value"/>
+                        <Label text="Доля G и C нуклеотидов" styleClass="status"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="18" alignment="TOP_LEFT">
+
+                    <VBox spacing="18" prefWidth="340" minWidth="300">
+
+                        <VBox styleClass="card" spacing="12">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="🧬" styleClass="card-icon"/>
+                                <Label text="ТИПЫ ПОСЛЕДОВАТЕЛЬНОСТЕЙ" styleClass="section-title"/>
+                            </HBox>
+
+                            <Label text="Фильтр выборки:" styleClass="subtitle"/>
+                            <ComboBox fx:id="typeFilterCombo" maxWidth="Infinity"/>
+
+                            <VBox styleClass="row-line" spacing="6">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="DNA (ДНК)" styleClass="row-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="dnaSummaryLabel" text="0 (0%)" styleClass="row-value-gc"/>
+                                </HBox>
+                                <ProgressBar fx:id="dnaProgressBar" progress="0.0" maxWidth="Infinity"/>
+                            </VBox>
+
+                            <VBox styleClass="row-line" spacing="6">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="RNA (РНК)" styleClass="row-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="rnaSummaryLabel" text="0 (0%)" styleClass="row-value-at"/>
+                                </HBox>
+                                <ProgressBar fx:id="rnaProgressBar" progress="0.0" maxWidth="Infinity"/>
+                            </VBox>
+
+                            <Button text="📈  Диаграмма"
+                                    onAction="#onToggleChartClick"
+                                    styleClass="primary-button"
+                                    maxWidth="Infinity"/>
+
+                            <Label fx:id="statusLabel" text="Данные загружены" styleClass="status"/>
+                        </VBox>
+
+                    </VBox>
+
+                    <VBox fx:id="chartCard" styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                        <HBox spacing="9" alignment="CENTER_LEFT">
+                            <Label text="📊" styleClass="card-icon"/>
+                            <Label text="ДИАГРАММА ПОКАЗАТЕЛЕЙ" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="chartModeBadge" text="СРЕДНЯЯ ДЛИНА И GC%" styleClass="type-badge"/>
+                        </HBox>
+
+                        <BarChart fx:id="statsBarChart"
+                                  animated="false"
+                                  legendVisible="true"
+                                  prefHeight="320">
+                            <xAxis>
+                                <CategoryAxis fx:id="xAxis" label="Тип последовательности"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis fx:id="yAxis" label="Значение"/>
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+
+                </HBox>
+                <Button text="Обновить"
+                        onAction="#onRefreshClick"
+                        styleClass="secondary-button"/>
+
+                <Label text="BIO LAB • DNA / RNA ANALYZER"
+                       style="-fx-text-fill: #4e7a67; -fx-font-size: 10px;"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

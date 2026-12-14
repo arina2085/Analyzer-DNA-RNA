@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.analizator.controller.HistoryController"
+            styleClass="app-bg, green-page">
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox spacing="20" styleClass="main-content">
+
+                <VBox spacing="7" styleClass="header">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Button text="← Вернуться в меню"
+                                onAction="#onBackClick"
+                                styleClass="secondary-button"/>
+                        <Label text="BIO LAB  /  ИСТОРИЯ АНАЛИЗОВ" styleClass="crumb"/>
+                    </HBox>
+                    <Label text="История анализов" styleClass="title"/>
+                    <Label text="Просмотр сохранённых последовательностей, поиск, фильтрация и управление записями"
+                           styleClass="subtitle"/>
+                </VBox>
+
+                <HBox spacing="18" alignment="TOP_LEFT">
+
+                    <VBox spacing="16" prefWidth="520" minWidth="380" HBox.hgrow="ALWAYS">
+
+                        <VBox spacing="12" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="📜" styleClass="card-icon"/>
+                                <Label text="СОХРАНЁННЫЕ АНАЛИЗЫ" styleClass="section-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="recordsCountLabel" text="0 записей" styleClass="type-badge"/>
+                            </HBox>
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <TextField fx:id="searchField"
+                                           promptText="Поиск по названию или нуклеотидам..."
+                                           HBox.hgrow="ALWAYS"/>
+                                <ComboBox fx:id="filterCombo" prefWidth="120"/>
+                            </HBox>
+
+                            <ListView fx:id="historyListView"
+                                      prefHeight="300"
+                                      styleClass="mono"/>
+
+                            <HBox spacing="10">
+                                <Button text="Открыть"
+                                        onAction="#onOpenClick"
+                                        styleClass="primary-button"/>
+                                <Button text="Удалить"
+                                        onAction="#onDeleteClick"
+                                        styleClass="secondary-button"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Сбросить фильтры"
+                                        onAction="#onResetFiltersClick"
+                                        styleClass="copy-button"/>
+                            </HBox>
+
+                            <Label fx:id="statusLabel" text="Выберите запись из списка" styleClass="status"/>
+                        </VBox>
+
+                    </VBox>
+
+                    <VBox spacing="16" prefWidth="340" minWidth="290">
+
+                        <VBox spacing="12" styleClass="card">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label text="🧬" styleClass="card-icon"/>
+                                <Label text="ДЕТАЛИ ЗАПИСИ" styleClass="section-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="detailTypeBadge" text="—" styleClass="type-badge"/>
+                            </HBox>
+
+                            <Label fx:id="detailNameLabel"
+                                   text="Запись не выбрана"
+                                   styleClass="section-title"/>
+
+                            <VBox spacing="8">
+                                <HBox styleClass="row-line" alignment="CENTER_LEFT">
+                                    <Label text="Дата" styleClass="row-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="detailDateLabel" text="—" styleClass="status"/>
+                                </HBox>
+                                <HBox styleClass="row-line" alignment="CENTER_LEFT">
+                                    <Label text="Длина" styleClass="row-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="detailLengthLabel" text="—" styleClass="row-value-len"/>
+                                </HBox>
+                                <HBox styleClass="row-line" alignment="CENTER_LEFT">
+                                    <Label text="GC-состав" styleClass="row-key"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="detailGcLabel" text="—" styleClass="row-value-gc"/>
+                                </HBox>
+                            </VBox>
+
+                            <Label text="Последовательность" styleClass="subtitle"/>
+                            <TextArea fx:id="detailSequenceArea"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefRowCount="4"
+                                      styleClass="mono"/>
+
+                            <Label text="Результат (комплементарная цепь / транскрипт)" styleClass="subtitle"/>
+                            <TextArea fx:id="detailDerivedArea"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefRowCount="3"
+                                      styleClass="mono"/>
+                        </VBox>
+
+                    </VBox>
+
+                </HBox>
+
+                <Label text="BIO LAB • DNA / RNA ANALYZER"
+                       style="-fx-text-fill: #4e7a67; -fx-font-size: 10px;"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
